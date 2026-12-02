@@ -1,7 +1,6 @@
 /// The PwiAuth library provides authentication functionalities for the PWI application.
 library pwi_auth;
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_login/flutter_login.dart';
 import 'package:pwi_auth/pwi_auth.dart';
@@ -61,12 +60,9 @@ class LoginPage extends StatelessWidget {
     final host = Uri.base.host;
     final isFirebasePrPreview =
         RegExp(r'^[a-z0-9-]+--pr-?\d+-[a-z0-9-]+\.web\.app$').hasMatch(host);
-    final isWindowsDesktop =
-        !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
     final showSocialLogin = host.contains('pwiworks.app') ||
         host.contains('localhost') ||
-        isFirebasePrPreview ||
-        isWindowsDesktop;
+        isFirebasePrPreview;
 
     return FlutterLogin(
       title: appTitle,
