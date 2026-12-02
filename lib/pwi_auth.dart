@@ -436,7 +436,11 @@ class PwiAuth extends PwiAuthBase {
     final provider = _createMicrosoftProvider();
 
     try {
-      final userCredential = await _auth.signInWithPopup(provider);
+      final isWindowsDesktop =
+          !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
+      final userCredential = isWindowsDesktop
+          ? await _auth.signInWithProvider(provider)
+          : await _auth.signInWithPopup(provider);
       await _setSessionCookieForUser(userCredential.user);
     } on FirebaseAuthException catch (e) {
       if (e.code == 'account-exists-with-different-credential') {
