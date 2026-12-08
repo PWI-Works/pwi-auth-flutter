@@ -57,8 +57,12 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFirebasePrPreview =
+        RegExp(r'^[a-z0-9-]+--pr-?\d+-[a-z0-9-]+\.web\.app$')
+            .hasMatch(Uri.base.host);
     final showSocialLogin = Uri.base.host.contains('pwiworks.app') ||
-        Uri.base.host.contains('localhost');
+        Uri.base.host.contains('localhost') ||
+        isFirebasePrPreview;
 
     return FlutterLogin(
       title: appTitle,
